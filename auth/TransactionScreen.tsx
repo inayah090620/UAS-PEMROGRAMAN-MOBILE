@@ -28,12 +28,12 @@ const RIWAYAT_KEY = '@kasirapp_riwayat';  // ← data transaksi global
 // ─── Kategori ──────────────────────────────────────────────────────────────────
 type CategoryDef = { label: string; icon: string; color: string; bg: string; lightBg: string; };
 const CATEGORY_DEFS: CategoryDef[] = [
-  { label: 'Semua', icon: 'grid', color: '#EC4899', bg: '#EC4899', lightBg: '#FCE7F3' },
+  { label: 'Semua', icon: 'grid', color: '#60A5FA', bg: '#60A5FA', lightBg: '#EFF6FF' },
   { label: 'Makanan', icon: 'restaurant', color: '#f97316', bg: '#f97316', lightBg: '#fff7ed' },
   { label: 'Minuman', icon: 'cafe', color: '#06b6d4', bg: '#06b6d4', lightBg: '#ecfeff' },
   { label: 'Snack', icon: 'pizza', color: '#a855f7', bg: '#a855f7', lightBg: '#faf5ff' },
   { label: 'Elektronik', icon: 'phone-portrait', color: '#3b82f6', bg: '#3b82f6', lightBg: '#eff6ff' },
-  { label: 'Pakaian', icon: 'shirt', color: '#ec4899', bg: '#ec4899', lightBg: '#fdf2f8' },
+  { label: 'Pakaian', icon: 'shirt', color: '#60A5FA', bg: '#60A5FA', lightBg: '#F0F9FF' },
   { label: 'Lainnya', icon: 'apps', color: '#64748b', bg: '#64748b', lightBg: '#f8fafc' },
 ];
 const getCategoryDef = (label: string) =>
@@ -205,7 +205,7 @@ export default function TransactionScreen({
   if (loading) {
     return (
       <View style={styles.loadingWrap}>
-        <ActivityIndicator size="large" color="#EC4899" />
+        <ActivityIndicator size="large" color="#60A5FA" />
         <Text style={styles.loadingText}>Memuat katalog produk...</Text>
       </View>
     );
@@ -213,7 +213,7 @@ export default function TransactionScreen({
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="#9D174D" />
+      <StatusBar barStyle="light-content" backgroundColor="#1D4ED8" />
 
       {/* ── HEADER ── */}
       <View style={styles.header}>
@@ -240,9 +240,9 @@ export default function TransactionScreen({
       {/* ── STATS ── */}
       <View style={styles.statsRow}>
         {[
-          { icon: 'cube', bg: '#FCE7F3', color: '#EC4899', val: String(products.length), lbl: 'Produk' },
+          { icon: 'cube', bg: '#EFF6FF', color: '#60A5FA', val: String(products.length), lbl: 'Produk' },
           { icon: 'bag-handle', bg: totalQty > 0 ? '#fef9ee' : '#f0fdf4', color: totalQty > 0 ? '#f59e0b' : '#22c55e', val: String(totalQty), lbl: 'Dipilih' },
-          { icon: 'cash', bg: total > 0 ? '#FCE7F3' : '#f8fafc', color: total > 0 ? '#EC4899' : '#94a3b8', val: total > 0 ? formatRupiah(total).replace('Rp ', '') : '0', lbl: 'Total (Rp)', small: total > 999999 },
+          { icon: 'cash', bg: total > 0 ? '#EFF6FF' : '#f8fafc', color: total > 0 ? '#60A5FA' : '#94a3b8', val: total > 0 ? formatRupiah(total).replace('Rp ', '') : '0', lbl: 'Total (Rp)', small: total > 999999 },
         ].map((st, i) => (
           <View key={i} style={styles.statCard}>
             <View style={[styles.statIconBox, { backgroundColor: st.bg }]}>
@@ -409,7 +409,7 @@ export default function TransactionScreen({
             <View style={styles.sheetHandle} />
             <View style={styles.cartHeader}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
-                <View style={styles.cartHeaderIcon}><Ionicons name="bag-handle" size={18} color="#EC4899" /></View>
+                <View style={styles.cartHeaderIcon}><Ionicons name="bag-handle" size={18} color="#60A5FA" /></View>
                 <Text style={styles.cartTitle}>Keranjang</Text>
               </View>
               <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -430,7 +430,7 @@ export default function TransactionScreen({
                 <Text style={{ fontSize: 52 }}>🛒</Text>
                 <Text style={styles.emptyCartTitle}>Keranjang masih kosong</Text>
                 <TouchableOpacity style={styles.emptyCartBtn} onPress={() => setShowCart(false)}>
-                  <Ionicons name="arrow-back" size={16} color="#EC4899" />
+                  <Ionicons name="arrow-back" size={16} color="#60A5FA" />
                   <Text style={styles.emptyCartBtnText}>Kembali ke Katalog</Text>
                 </TouchableOpacity>
               </View>
@@ -451,11 +451,11 @@ export default function TransactionScreen({
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                           <TouchableOpacity style={[styles.qtyBtn, item.qty === 1 && { backgroundColor: '#fef2f2' }]}
                             onPress={() => item.qty === 1 ? removeItem(item.product.id) : updateQty(item.product.id, -1)}>
-                            <Ionicons name={item.qty === 1 ? 'trash-outline' : 'remove'} size={15} color={item.qty === 1 ? '#ef4444' : '#EC4899'} />
+                            <Ionicons name={item.qty === 1 ? 'trash-outline' : 'remove'} size={15} color={item.qty === 1 ? '#ef4444' : '#60A5FA'} />
                           </TouchableOpacity>
                           <Text style={styles.qtyNum}>{item.qty}</Text>
                           <TouchableOpacity style={styles.qtyBtn} onPress={() => updateQty(item.product.id, 1)}>
-                            <Ionicons name="add" size={15} color="#EC4899" />
+                            <Ionicons name="add" size={15} color="#60A5FA" />
                           </TouchableOpacity>
                         </View>
                         <Text style={[styles.cartItemSubtotal, { color: def.color }]}>
@@ -496,7 +496,7 @@ export default function TransactionScreen({
                   )}
                   <View style={[styles.summaryRow, { borderTopWidth: 1.5, borderTopColor: '#e2e8f0', paddingTop: 12, marginTop: 6 }]}>
                     <Text style={{ fontSize: 18, fontWeight: '800', color: '#0f172a' }}>TOTAL</Text>
-                    <Text style={{ fontSize: 20, fontWeight: '900', color: '#EC4899' }}>{formatRupiah(total)}</Text>
+                    <Text style={{ fontSize: 20, fontWeight: '900', color: '#60A5FA' }}>{formatRupiah(total)}</Text>
                   </View>
                   <TouchableOpacity style={styles.btnBayar}
                     onPress={() => { setShowCart(false); setTimeout(openPayment, 200); }}>
@@ -517,8 +517,8 @@ export default function TransactionScreen({
             <Animated.View style={[styles.paySheet, { transform: [{ translateY: paySlide }] }]}>
               <View style={styles.sheetHandle} />
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20 }}>
-                <View style={[styles.statIconBox, { backgroundColor: '#FCE7F3', marginBottom: 0, marginRight: 12 }]}>
-                  <Ionicons name="wallet" size={18} color="#EC4899" />
+                <View style={[styles.statIconBox, { backgroundColor: '#EFF6FF', marginBottom: 0, marginRight: 12 }]}>
+                  <Ionicons name="wallet" size={18} color="#60A5FA" />
                 </View>
                 <Text style={{ flex: 1, fontSize: 20, fontWeight: '800', color: '#0f172a' }}>Pembayaran Tunai</Text>
                 <TouchableOpacity style={styles.sheetCloseBtn} onPress={closePayment}>
@@ -527,18 +527,18 @@ export default function TransactionScreen({
               </View>
 
               <View style={styles.totalBox}>
-                <Text style={{ fontSize: 13, color: '#F9A8D4' }}>Total Tagihan</Text>
+                <Text style={{ fontSize: 13, color: '#BFDBFE' }}>Total Tagihan</Text>
                 <Text style={{ fontSize: 34, fontWeight: '900', color: '#fff', marginTop: 4 }}>{formatRupiah(total)}</Text>
                 {diskonAmt > 0 && (
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 6, gap: 5 }}>
-                    <Ionicons name="pricetag" size={12} color="#F9A8D4" />
-                    <Text style={{ fontSize: 12, color: '#F9A8D4' }}>Diskon {formatRupiah(diskonAmt)}</Text>
+                    <Ionicons name="pricetag" size={12} color="#BFDBFE" />
+                    <Text style={{ fontSize: 12, color: '#BFDBFE' }}>Diskon {formatRupiah(diskonAmt)}</Text>
                   </View>
                 )}
               </View>
 
               <Text style={{ fontSize: 13, fontWeight: '700', color: '#475569', marginBottom: 10 }}>Uang Diterima</Text>
-              <View style={[styles.payInput, focusBayar && { borderColor: '#EC4899' }]}>
+              <View style={[styles.payInput, focusBayar && { borderColor: '#60A5FA' }]}>
                 <Text style={{ fontSize: 18, fontWeight: '700', color: '#64748b', marginRight: 8 }}>Rp</Text>
                 <TextInput
                   style={{ flex: 1, fontSize: 28, fontWeight: '800', color: '#0f172a', paddingVertical: 12 }}
@@ -554,8 +554,8 @@ export default function TransactionScreen({
                 {quickAmounts.map((amt, i) => {
                   const active = bayar === String(amt);
                   return (
-                    <TouchableOpacity key={i} style={[styles.quickBtn, active && { backgroundColor: '#EC4899', borderColor: '#EC4899' }]} onPress={() => setBayar(String(amt))}>
-                      {i === 0 && <Ionicons name="checkmark-circle" size={13} color={active ? '#fff' : '#EC4899'} style={{ marginRight: 4 }} />}
+                    <TouchableOpacity key={i} style={[styles.quickBtn, active && { backgroundColor: '#60A5FA', borderColor: '#60A5FA' }]} onPress={() => setBayar(String(amt))}>
+                      {i === 0 && <Ionicons name="checkmark-circle" size={13} color={active ? '#fff' : '#60A5FA'} style={{ marginRight: 4 }} />}
                       <Text style={[{ fontSize: 13, fontWeight: '700', color: '#64748b' }, active && { color: '#fff' }]}>
                         {i === 0 ? 'Pas' : formatRupiah(amt)}
                       </Text>
@@ -610,8 +610,8 @@ export default function TransactionScreen({
                   {/* Header nota */}
                   <View style={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 10 }}>
-                      <View style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: '#FCE7F3', alignItems: 'center', justifyContent: 'center' }}>
-                        <Ionicons name="storefront" size={18} color="#EC4899" />
+                      <View style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: '#EFF6FF', alignItems: 'center', justifyContent: 'center' }}>
+                        <Ionicons name="storefront" size={18} color="#60A5FA" />
                       </View>
                       <Text style={{ fontSize: 18, fontWeight: '900', color: '#0f172a' }}>{receipt.namaToko}</Text>
                     </View>
@@ -677,7 +677,7 @@ export default function TransactionScreen({
 
                   {/* Total box */}
                   <View style={styles.rTotalBox}>
-                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#F9A8D4', letterSpacing: 1.5 }}>TOTAL</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#BFDBFE', letterSpacing: 1.5 }}>TOTAL</Text>
                     <Text style={{ fontSize: 22, fontWeight: '900', color: '#fff' }}>{formatRupiah(receipt.total)}</Text>
                   </View>
 
@@ -692,10 +692,10 @@ export default function TransactionScreen({
                     </View>
                     <View style={styles.rRow}>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Ionicons name="arrow-undo" size={13} color="#EC4899" style={{ marginRight: 6 }} />
+                        <Ionicons name="arrow-undo" size={13} color="#60A5FA" style={{ marginRight: 6 }} />
                         <Text style={[styles.rLabel, { fontWeight: '700', color: '#0f172a' }]}>Kembalian</Text>
                       </View>
-                      <Text style={{ fontSize: 16, fontWeight: '900', color: '#EC4899' }}>{formatRupiah(receipt.kembalian)}</Text>
+                      <Text style={{ fontSize: 16, fontWeight: '900', color: '#60A5FA' }}>{formatRupiah(receipt.kembalian)}</Text>
                     </View>
                   </View>
 
@@ -710,8 +710,8 @@ export default function TransactionScreen({
             {/* Actions */}
             <View style={styles.receiptActions}>
               <TouchableOpacity style={styles.btnShare}>
-                <Ionicons name="share-social-outline" size={19} color="#EC4899" />
-                <Text style={{ fontSize: 15, fontWeight: '700', color: '#EC4899' }}>Bagikan</Text>
+                <Ionicons name="share-social-outline" size={19} color="#60A5FA" />
+                <Text style={{ fontSize: 15, fontWeight: '700', color: '#60A5FA' }}>Bagikan</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.btnDone} onPress={finishTransaction}>
                 <Ionicons name="add-circle-outline" size={19} color="#fff" style={{ marginRight: 8 }} />
@@ -731,15 +731,15 @@ const styles = StyleSheet.create({
   loadingWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9' },
   loadingText: { marginTop: 12, fontSize: 15, color: '#64748b', fontWeight: '500' },
 
-  header: { backgroundColor: '#DB2777', paddingTop: Platform.OS === 'ios' ? 54 : 36, paddingBottom: 20, paddingHorizontal: 20, overflow: 'hidden', borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
+  header: { backgroundColor: '#2563EB', paddingTop: Platform.OS === 'ios' ? 54 : 36, paddingBottom: 20, paddingHorizontal: 20, overflow: 'hidden', borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
   hCircle: { position: 'absolute', borderRadius: 999, backgroundColor: '#fff' },
   headerRow: { flexDirection: 'row', alignItems: 'center' },
   backBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
   headerCenter: { flex: 1, alignItems: 'center' },
   headerTitle: { fontSize: 20, fontWeight: '800', color: '#fff', letterSpacing: -0.5 },
-  headerSub: { fontSize: 13, color: '#F9A8D4', marginTop: 2 },
-  cartBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: '#EC4899', alignItems: 'center', justifyContent: 'center' },
-  cartBadge: { position: 'absolute', top: -4, right: -4, backgroundColor: '#ef4444', borderRadius: 10, minWidth: 18, height: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: '#DB2777' },
+  headerSub: { fontSize: 13, color: '#BFDBFE', marginTop: 2 },
+  cartBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: '#60A5FA', alignItems: 'center', justifyContent: 'center' },
+  cartBadge: { position: 'absolute', top: -4, right: -4, backgroundColor: '#ef4444', borderRadius: 10, minWidth: 18, height: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: '#2563EB' },
   cartBadgeText: { fontSize: 10, color: '#fff', fontWeight: '800' },
 
   statsRow: { flexDirection: 'row', marginHorizontal: 16, marginTop: 16, marginBottom: 4, gap: 10 },
@@ -750,7 +750,7 @@ const styles = StyleSheet.create({
 
   searchWrapper: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 },
   searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1.5, borderColor: '#e2e8f0', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 6, elevation: 2 },
-  searchFocused: { borderColor: '#EC4899' },
+  searchFocused: { borderColor: '#60A5FA' },
   searchInput: { flex: 1, fontSize: 15, color: '#1e293b' },
 
   // ── Chip FIXED SIZE — tidak berubah saat dipilih ──────────────────────────
@@ -815,9 +815,9 @@ const styles = StyleSheet.create({
   emptySub: { fontSize: 13, color: '#cbd5e1', marginTop: 6 },
 
   stickyBottom: { position: 'absolute', bottom: 30, left: 0, right: 0, paddingHorizontal: 16, paddingBottom: Platform.OS === 'ios' ? 28 : 14, paddingTop: 10 },
-  stickyBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#DB2777', borderRadius: 20, paddingVertical: 20, paddingHorizontal: 20, shadowColor: '#DB2777', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 20, elevation: 12 },
+  stickyBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#2563EB', borderRadius: 20, paddingVertical: 20, paddingHorizontal: 20, shadowColor: '#2563EB', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 20, elevation: 12 },
   stickyLeft: { flex: 1 },
-  stickyQtyText: { fontSize: 12, color: '#F9A8D4' },
+  stickyQtyText: { fontSize: 12, color: '#BFDBFE' },
   stickyTotal: { fontSize: 20, fontWeight: '800', color: '#fff' },
   stickyRight: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#f7b308', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 14 },
   stickyBayarText: { fontSize: 14, fontWeight: '700', color: '#000000' },
@@ -828,14 +828,14 @@ const styles = StyleSheet.create({
 
   cartSheet: { backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, maxHeight: '90%', paddingBottom: Platform.OS === 'ios' ? 36 : 24 },
   cartHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
-  cartHeaderIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: '#FCE7F3', alignItems: 'center', justifyContent: 'center' },
+  cartHeaderIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: '#EFF6FF', alignItems: 'center', justifyContent: 'center' },
   cartTitle: { fontSize: 20, fontWeight: '800', color: '#0f172a' },
   clearBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, backgroundColor: '#fef2f2' },
   clearBtnText: { fontSize: 12, color: '#ef4444', fontWeight: '600' },
   emptyCart: { alignItems: 'center', paddingVertical: 48 },
   emptyCartTitle: { fontSize: 18, fontWeight: '700', color: '#0f172a', marginTop: 14, marginBottom: 20 },
-  emptyCartBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderColor: '#EC4899', borderRadius: 14, paddingHorizontal: 20, paddingVertical: 11 },
-  emptyCartBtnText: { fontSize: 14, fontWeight: '700', color: '#EC4899' },
+  emptyCartBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderColor: '#60A5FA', borderRadius: 14, paddingHorizontal: 20, paddingVertical: 11 },
+  emptyCartBtnText: { fontSize: 14, fontWeight: '700', color: '#60A5FA' },
   cartItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#f1f5f9', gap: 10 },
   cartItemIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   cartItemName: { fontSize: 14, fontWeight: '700', color: '#0f172a' },
@@ -849,15 +849,15 @@ const styles = StyleSheet.create({
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
   summaryLabel: { fontSize: 15, color: '#64748b' },
   summaryValue: { fontSize: 15, color: '#1e293b', fontWeight: '600' },
-  btnBayar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#DB2777', borderRadius: 18, paddingVertical: 16, marginTop: 16, shadowColor: '#DB2777', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 8 },
+  btnBayar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#2563EB', borderRadius: 18, paddingVertical: 16, marginTop: 16, shadowColor: '#2563EB', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 8 },
 
   payOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   paySheet: { backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24 },
-  totalBox: { backgroundColor: '#DB2777', borderRadius: 18, padding: 20, alignItems: 'center', marginBottom: 20 },
+  totalBox: { backgroundColor: '#2563EB', borderRadius: 18, padding: 20, alignItems: 'center', marginBottom: 20 },
   payInput: { flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderColor: '#e2e8f0', borderRadius: 16, paddingHorizontal: 16, marginBottom: 14 },
   quickBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 12, borderWidth: 1.5, borderColor: '#e2e8f0', backgroundColor: '#f8fafc' },
   kembalianBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f0fdf4', borderRadius: 14, padding: 14, marginBottom: 16 },
-  btnProses: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#EC4899', borderRadius: 18, paddingVertical: 16, shadowColor: '#EC4899', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.35, shadowRadius: 12, elevation: 8 },
+  btnProses: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#60A5FA', borderRadius: 18, paddingVertical: 16, shadowColor: '#60A5FA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.35, shadowRadius: 12, elevation: 8 },
 
   receiptOverlay: { flex: 1, backgroundColor: 'rgba(10,15,30,0.85)', justifyContent: 'center' },
   receiptWrapper: { flex: 1, marginTop: 40, backgroundColor: '#f1f5f9', borderTopLeftRadius: 28, borderTopRightRadius: 28 },
@@ -870,8 +870,8 @@ const styles = StyleSheet.create({
   rRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
   rLabel: { fontSize: 13, color: '#64748b' },
   rValue: { fontSize: 13, color: '#0f172a', fontWeight: '600' },
-  rTotalBox: { backgroundColor: '#DB2777', marginHorizontal: 20, borderRadius: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, marginTop: 8, marginBottom: 12 },
+  rTotalBox: { backgroundColor: '#2563EB', marginHorizontal: 20, borderRadius: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, marginTop: 8, marginBottom: 12 },
   receiptActions: { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', gap: 12, padding: 16, paddingBottom: Platform.OS === 'ios' ? 32 : 16, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#e2e8f0' },
-  btnShare: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#EC4899', borderRadius: 16, paddingVertical: 14, gap: 8 },
-  btnDone: { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#EC4899', borderRadius: 16, paddingVertical: 14, shadowColor: '#EC4899', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 10, elevation: 6 },
+  btnShare: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#60A5FA', borderRadius: 16, paddingVertical: 14, gap: 8 },
+  btnDone: { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#60A5FA', borderRadius: 16, paddingVertical: 14, shadowColor: '#60A5FA', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 10, elevation: 6 },
 });

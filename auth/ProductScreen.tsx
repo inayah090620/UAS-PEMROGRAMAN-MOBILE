@@ -48,12 +48,12 @@ type CategoryDef = {
 };
 
 const CATEGORY_DEFS: CategoryDef[] = [
-  { label: 'Semua', icon: 'grid', color: '#EC4899', bg: '#EC4899', lightBg: '#FCE7F3' },
+  { label: 'Semua', icon: 'grid', color: '#60A5FA', bg: '#60A5FA', lightBg: '#EFF6FF' },
   { label: 'Makanan', icon: 'restaurant', color: '#f97316', bg: '#f97316', lightBg: '#fff7ed' },
   { label: 'Minuman', icon: 'cafe', color: '#06b6d4', bg: '#06b6d4', lightBg: '#ecfeff' },
   { label: 'Snack', icon: 'pizza', color: '#a855f7', bg: '#a855f7', lightBg: '#faf5ff' },
   { label: 'Elektronik', icon: 'phone-portrait', color: '#3b82f6', bg: '#3b82f6', lightBg: '#eff6ff' },
-  { label: 'Pakaian', icon: 'shirt', color: '#ec4899', bg: '#ec4899', lightBg: '#fdf2f8' },
+  { label: 'Pakaian', icon: 'shirt', color: '#60A5FA', bg: '#60A5FA', lightBg: '#F0F9FF' },
   { label: 'Lainnya', icon: 'apps', color: '#64748b', bg: '#64748b', lightBg: '#f8fafc' },
 ];
 
@@ -243,7 +243,7 @@ export default function ProductScreen({ onBack }: Props) {
   if (loading) {
     return (
       <View style={styles.loadingWrap}>
-        <ActivityIndicator size="large" color="#EC4899" />
+        <ActivityIndicator size="large" color="#60A5FA" />
         <Text style={styles.loadingText}>Memuat data produk...</Text>
       </View>
     );
@@ -251,7 +251,7 @@ export default function ProductScreen({ onBack }: Props) {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#9D174D" />
+      <StatusBar barStyle="light-content" backgroundColor="#1D4ED8" />
 
       {/* ── HEADER ── */}
       <View style={styles.header}>
@@ -270,8 +270,8 @@ export default function ProductScreen({ onBack }: Props) {
       {/* ── STATS ── */}
       <View style={styles.statsRow}>
         <View style={styles.statCard}>
-          <View style={[styles.statIconBox, { backgroundColor: '#FCE7F3' }]}>
-            <Ionicons name="cube" size={18} color="#EC4899" />
+          <View style={[styles.statIconBox, { backgroundColor: '#EFF6FF' }]}>
+            <Ionicons name="cube" size={18} color="#60A5FA" />
           </View>
           <Text style={styles.statNumber}>{totalProducts}</Text>
           <Text style={styles.statLabel}>Total Produk</Text>
@@ -416,12 +416,12 @@ export default function ProductScreen({ onBack }: Props) {
                 <View style={styles.modalTitleRow}>
                   <View style={[
                     styles.modalTitleIcon,
-                    { backgroundColor: editingProduct ? '#fff7ed' : '#FCE7F3' },
+                    { backgroundColor: editingProduct ? '#fff7ed' : '#EFF6FF' },
                   ]}>
                     <Ionicons
                       name={editingProduct ? 'create' : 'add-circle'}
                       size={20}
-                      color={editingProduct ? '#f97316' : '#EC4899'}
+                      color={editingProduct ? '#f97316' : '#60A5FA'}
                     />
                   </View>
                   <Text style={styles.modalTitle}>
@@ -511,7 +511,7 @@ export default function ProductScreen({ onBack }: Props) {
                         </View>
                         <Text style={[
                           styles.categoryOptionText,
-                          formCategory === cat.label && { color: '#EC4899', fontWeight: '700' },
+                          formCategory === cat.label && { color: '#60A5FA', fontWeight: '700' },
                         ]}>
                           {cat.label}
                         </Text>
@@ -519,7 +519,7 @@ export default function ProductScreen({ onBack }: Props) {
                           <Ionicons
                             name="checkmark-circle"
                             size={18}
-                            color="#EC4899"
+                            color="#60A5FA"
                             style={{ marginLeft: 'auto' }}
                           />
                         )}
@@ -638,7 +638,7 @@ function ProductCard({ product, onEdit, onDelete }: {
           </View>
           <View style={styles.productActions}>
             <TouchableOpacity style={styles.editBtn} onPress={onEdit}>
-              <Ionicons name="create-outline" size={18} color="#EC4899" />
+              <Ionicons name="create-outline" size={18} color="#60A5FA" />
             </TouchableOpacity>
             <TouchableOpacity style={styles.deleteBtn} onPress={onDelete}>
               <Ionicons name="trash-outline" size={18} color="#ef4444" />
@@ -659,7 +659,7 @@ const styles = StyleSheet.create({
   loadingText: { marginTop: 12, fontSize: 15, color: '#64748b', fontWeight: '500' },
 
   header: {
-    backgroundColor: '#DB2777',
+    backgroundColor: '#2563EB',
     paddingTop: Platform.OS === 'ios' ? 56 : 40,
     paddingBottom: 20, paddingHorizontal: 20,
     flexDirection: 'row', alignItems: 'center',
@@ -672,10 +672,10 @@ const styles = StyleSheet.create({
   },
   headerCenter: { flex: 1, alignItems: 'center' },
   headerTitle: { fontSize: 20, fontWeight: '800', color: '#fff', letterSpacing: -0.5 },
-  headerSub: { fontSize: 13, color: '#F9A8D4', marginTop: 2 },
+  headerSub: { fontSize: 13, color: '#BFDBFE', marginTop: 2 },
   addBtnHeader: {
     width: 40, height: 40, borderRadius: 12,
-    backgroundColor: '#EC4899', alignItems: 'center', justifyContent: 'center',
+    backgroundColor: '#60A5FA', alignItems: 'center', justifyContent: 'center',
   },
 
   statsRow: {
@@ -704,7 +704,7 @@ const styles = StyleSheet.create({
     shadowColor: '#000', shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04, shadowRadius: 6, elevation: 2,
   },
-  searchFocused: { borderColor: '#EC4899' },
+  searchFocused: { borderColor: '#60A5FA' },
   searchInput: { flex: 1, fontSize: 15, color: '#1e293b' },
 
   // ── Category Chips ──────────────────────────────────────────────────────
@@ -752,7 +752,7 @@ const styles = StyleSheet.create({
   },
   emptyAddBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    backgroundColor: '#EC4899', borderRadius: 14,
+    backgroundColor: '#60A5FA', borderRadius: 14,
     paddingHorizontal: 20, paddingVertical: 12, marginTop: 24,
   },
   emptyAddBtnText: { fontSize: 15, fontWeight: '700', color: '#fff' },
@@ -782,7 +782,7 @@ const styles = StyleSheet.create({
   productActions: { flexDirection: 'row', gap: 8 },
   editBtn: {
     width: 36, height: 36, borderRadius: 10,
-    backgroundColor: '#FCE7F3', alignItems: 'center', justifyContent: 'center',
+    backgroundColor: '#EFF6FF', alignItems: 'center', justifyContent: 'center',
   },
   deleteBtn: {
     width: 36, height: 36, borderRadius: 10,
@@ -792,8 +792,8 @@ const styles = StyleSheet.create({
   fab: {
     position: 'absolute', bottom: 70, right: 24,
     width: 60, height: 60, borderRadius: 20,
-    backgroundColor: '#EC4899', alignItems: 'center', justifyContent: 'center',
-    shadowColor: '#EC4899', shadowOffset: { width: 0, height: 8 },
+    backgroundColor: '#60A5FA', alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#60A5FA', shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.45, shadowRadius: 16, elevation: 12,
   },
 
@@ -826,7 +826,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8fafc', borderRadius: 14,
     borderWidth: 1.5, borderColor: '#e2e8f0', marginBottom: 4,
   },
-  fieldInputFocused: { borderColor: '#EC4899', backgroundColor: '#fff' },
+  fieldInputFocused: { borderColor: '#60A5FA', backgroundColor: '#fff' },
   fieldTextInput: { paddingHorizontal: 14, paddingVertical: 13, fontSize: 15, color: '#1e293b' },
 
   categorySelector: {
@@ -835,7 +835,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5, borderColor: '#e2e8f0',
     paddingHorizontal: 12, paddingVertical: 11, marginBottom: 12, gap: 10,
   },
-  categorySelectorActive: { borderColor: '#EC4899', backgroundColor: '#fff' },
+  categorySelectorActive: { borderColor: '#60A5FA', backgroundColor: '#fff' },
   catSelectorIconBox: {
     width: 30, height: 30, borderRadius: 8,
     alignItems: 'center', justifyContent: 'center',
@@ -853,7 +853,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 12,
     borderBottomWidth: 1, borderBottomColor: '#f1f5f9', gap: 12,
   },
-  categoryOptionActive: { backgroundColor: '#FCE7F3' },
+  categoryOptionActive: { backgroundColor: '#EFF6FF' },
   catOptionIconBox: {
     width: 32, height: 32, borderRadius: 9,
     alignItems: 'center', justifyContent: 'center',
@@ -870,8 +870,8 @@ const styles = StyleSheet.create({
   btnSave: {
     flex: 2, flexDirection: 'row', paddingVertical: 15,
     borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: '#EC4899',
-    shadowColor: '#EC4899', shadowOffset: { width: 0, height: 6 },
+    backgroundColor: '#60A5FA',
+    shadowColor: '#60A5FA', shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.35, shadowRadius: 12, elevation: 8,
   },
   btnSaveText: { fontSize: 15, fontWeight: '700', color: '#fff' },

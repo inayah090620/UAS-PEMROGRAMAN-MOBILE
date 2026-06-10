@@ -57,7 +57,7 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
 
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor="#9D174D" />
+      <StatusBar barStyle="light-content" backgroundColor="#1D4ED8" />
 
       {/* Header */}
       <View style={s.header}>
@@ -98,7 +98,7 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
           {/* Email */}
           <Text style={s.lbl}>Email</Text>
           <View style={[s.inputBox, focused === 'email' && s.inputFocus, !!error && s.inputErr]}>
-            <Ionicons name="mail-outline" size={18} color={focused === 'email' ? '#EC4899' : '#94a3b8'} style={s.icoLeft} />
+            <Ionicons name="mail-outline" size={18} color={focused === 'email' ? '#60A5FA' : '#94a3b8'} style={s.icoLeft} />
             <TextInput
               style={s.input}
               placeholder="nama@domain.com"
@@ -129,7 +129,7 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
             )}
           </View>
           <View style={[s.inputBox, focused === 'pass' && s.inputFocus, !!error && s.inputErr]}>
-            <Ionicons name="lock-closed-outline" size={18} color={focused === 'pass' ? '#EC4899' : '#94a3b8'} style={s.icoLeft} />
+            <Ionicons name="lock-closed-outline" size={18} color={focused === 'pass' ? '#60A5FA' : '#94a3b8'} style={s.icoLeft} />
             <TextInput
               style={s.input}
               placeholder="Masukkan password"
@@ -172,15 +172,15 @@ export default function LoginScreen({ onLogin, switchToRegister, switchToForgot 
           </View>
 
           <TouchableOpacity style={s.btnOutline} onPress={switchToRegister}>
-            <Ionicons name="person-add-outline" size={18} color="#EC4899" style={{ marginRight: 8 }} />
+            <Ionicons name="person-add-outline" size={18} color="#60A5FA" style={{ marginRight: 8 }} />
             <Text style={s.btnOutlineTxt}>Daftar Sekarang</Text>
           </TouchableOpacity>
 
           <Text style={s.footerNote}>
             Dengan masuk, Anda menyetujui{' '}
-            <Text style={{ color: '#EC4899' }}>Syarat & Ketentuan</Text>
+            <Text style={{ color: '#60A5FA' }}>Syarat & Ketentuan</Text>
             {' '}dan{' '}
-            <Text style={{ color: '#EC4899' }}>Kebijakan Privasi</Text>
+            <Text style={{ color: '#60A5FA' }}>Kebijakan Privasi</Text>
           </Text>
         </Animated.View>
       </ScrollView>
@@ -207,8 +207,8 @@ function LoadingDots() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#DB2777' },
-  header: { height: height * 0.3, backgroundColor: '#DB2777', overflow: 'hidden', justifyContent: 'flex-end', paddingBottom: 28, paddingHorizontal: 28 },
+  root: { flex: 1, backgroundColor: '#2563EB' },
+  header: { height: height * 0.3, backgroundColor: '#2563EB', overflow: 'hidden', justifyContent: 'flex-end', paddingBottom: 28, paddingHorizontal: 28 },
   circle: { position: 'absolute', borderRadius: 999, backgroundColor: '#fff' },
   brand: { alignItems: 'flex-start' },
   brandIcon: { width: 54, height: 54, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
@@ -221,18 +221,18 @@ const s = StyleSheet.create({
   errorTxt: { fontSize: 13, color: '#dc2626', flex: 1, fontWeight: '500' },
   lbl: { fontSize: 13, fontWeight: '700', color: '#475569', marginBottom: 8, letterSpacing: 0.2 },
   lblRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  forgotTxt: { fontSize: 13, color: '#EC4899', fontWeight: '600' },
+  forgotTxt: { fontSize: 13, color: '#60A5FA', fontWeight: '600' },
   inputBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f8fafc', borderRadius: 14, borderWidth: 1.5, borderColor: '#e2e8f0', paddingHorizontal: 14, marginBottom: 18 },
-  inputFocus: { borderColor: '#EC4899', backgroundColor: '#fff' },
+  inputFocus: { borderColor: '#60A5FA', backgroundColor: '#fff' },
   inputErr: { borderColor: '#fca5a5' },
   icoLeft: { marginRight: 10 },
   input: { flex: 1, fontSize: 15, color: '#0f172a', paddingVertical: Platform.OS === 'ios' ? 14 : 12 },
-  btnPrimary: { flexDirection: 'row', backgroundColor: '#EC4899', borderRadius: 16, paddingVertical: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#EC4899', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.35, shadowRadius: 12, elevation: 7, marginBottom: 20 },
+  btnPrimary: { flexDirection: 'row', backgroundColor: '#60A5FA', borderRadius: 16, paddingVertical: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#60A5FA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.35, shadowRadius: 12, elevation: 7, marginBottom: 20 },
   btnTxt: { fontSize: 17, fontWeight: '800', color: '#fff', letterSpacing: 0.3 },
   divider: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   dividerLine: { flex: 1, height: 1, backgroundColor: '#e2e8f0' },
   dividerTxt: { fontSize: 13, color: '#94a3b8', paddingHorizontal: 12 },
-  btnOutline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#EC4899', borderRadius: 16, paddingVertical: 14, marginBottom: 24 },
-  btnOutlineTxt: { fontSize: 15, fontWeight: '700', color: '#EC4899' },
+  btnOutline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#60A5FA', borderRadius: 16, paddingVertical: 14, marginBottom: 24 },
+  btnOutlineTxt: { fontSize: 15, fontWeight: '700', color: '#60A5FA' },
   footerNote: { fontSize: 11.5, color: '#94a3b8', textAlign: 'center', lineHeight: 18 },
 });

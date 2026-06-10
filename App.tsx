@@ -113,7 +113,7 @@ export default function App() {
   if (booting) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color="#EC4899" />
+        <ActivityIndicator size="large" color="#60A5FA" />
       </View>
     );
   }
@@ -158,5 +158,5 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#DB2777' },
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#2563EB' },
 });
