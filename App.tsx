@@ -3,13 +3,13 @@ import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import LoginScreen       from './auth/LoginScreen';
-import RegisterScreen    from './auth/RegisterScreen';
+import LoginScreen from './auth/LoginScreen';
+import RegisterScreen from './auth/RegisterScreen';
 import ForgotPasswordScreen from './auth/ForgotPasswordScreen';
 import ProfileSetupScreen from './auth/ProfileSetupScreen';
-import HomeScreen        from './auth/HomeScreen';
+import HomeScreen from './auth/HomeScreen';
 
-const USERS_KEY   = '@kasirapp_users';
+const USERS_KEY = '@kasirapp_users';
 const SESSION_KEY = '@kasirapp_session';
 
 type Screen = 'login' | 'register' | 'forgot' | 'setup' | 'home';
@@ -22,10 +22,10 @@ type UserData = {
 };
 
 export default function App() {
-  const [screen,       setScreen]       = useState<Screen>('login');
-  const [users,        setUsers]        = useState<Record<string, UserData>>({});
+  const [screen, setScreen] = useState<Screen>('login');
+  const [users, setUsers] = useState<Record<string, UserData>>({});
   const [currentEmail, setCurrentEmail] = useState<string | null>(null);
-  const [booting,      setBooting]      = useState(true);
+  const [booting, setBooting] = useState(true);
 
   // ── Boot: cek sesi tersimpan ──────────────────────────────────────────────
   useEffect(() => {
@@ -104,7 +104,7 @@ export default function App() {
 
   // ── Logout ────────────────────────────────────────────────────────────────
   const handleLogout = async () => {
-    try { await AsyncStorage.removeItem(SESSION_KEY); } catch {}
+    try { await AsyncStorage.removeItem(SESSION_KEY); } catch { }
     setCurrentEmail(null);
     setScreen('login');
   };
@@ -113,7 +113,7 @@ export default function App() {
   if (booting) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color="#6366f1" />
+        <ActivityIndicator size="large" color="#EC4899" />
       </View>
     );
   }
@@ -158,5 +158,5 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  loading: { flex:1, alignItems:'center', justifyContent:'center', backgroundColor:'#312e81' },
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#DB2777' },
 });
